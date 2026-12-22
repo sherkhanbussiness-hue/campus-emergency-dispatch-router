@@ -1,0 +1,41 @@
+# Local builds and IDEs
+/build/
+/build-*/
+/out/
+/cmake-build-*/
+.vs/
+.vscode/
+.idea/
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+Testing/
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.lib
+*.a
+*.dll
+*.user
+*.suo
+*.log
+*.zip
+imgui.ini
+campus-dispatch.ini
+
+# Web output and credentials
+node_modules/
+.vercel/
+/dist/
+.env
+.env.*
+*.local
+*.pem
+*.key
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini

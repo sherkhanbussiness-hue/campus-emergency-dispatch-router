@@ -1,0 +1,12 @@
+{
+  "format_version": 1,
+  "events": [
+    {"t": 1, "type": "incident", "id": 101, "node": "N12", "severity": 3, "service_s": 30, "note": "Lab injury at EE Department"},
+    {"t": 25, "type": "block", "edge": "E20", "note": "Roadworks collapse on Science Link"},
+    {"t": 30, "type": "incident", "id": 102, "node": "N10", "severity": 2, "service_s": 30, "note": "Fainting at Girls Hostel"},
+    {"t": 40, "type": "incident", "id": 103, "node": "N17", "severity": 1, "service_s": 20, "note": "Minor collision at East Gate"},
+    {"t": 50, "type": "traffic", "edge": "E25", "multiplier": 3.0, "note": "Crowd on Hostel Road"},
+    {"t": 200, "type": "clear", "edge": "E20"},
+    {"t": 200, "type": "clear", "edge": "E25"}
+  ]
+}

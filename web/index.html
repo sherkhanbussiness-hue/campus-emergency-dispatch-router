@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0e141b">
+  <title>Campus Dispatch · Riverside Campus</title>
+  <meta name="description" content="Explore the Riverside Campus road network. Block roads, change traffic and compare Dijkstra with two A* heuristics.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header>
+  <img src="icon.svg" width="36" height="36" alt="">
+  <strong>Campus Dispatch</strong>
+  <span class="badge">Interactive demo</span>
+  <nav>
+    <a href="https://github.com/sherkhanbussiness-hue/campus-emergency-dispatch-router" target="_blank" rel="noopener" aria-label="GitHub repository"><i data-i="github"></i><span>GitHub</span></a>
+    <a class="win" href="https://github.com/sherkhanbussiness-hue/campus-emergency-dispatch-router#building-on-windows-11" target="_blank" rel="noopener"><i data-i="windows"></i>Windows setup<i data-i="arrow"></i></a>
+  </nav>
+</header>
+<main>
+  <aside>
+    <div class="row title"><h1>Route planner</h1><button id="reset" title="Reset the map, route and traffic"><i data-i="reset"></i>Reset</button></div>
+    <div class="locations">
+      <label><i data-i="origin"></i><span>From</span><select id="from" aria-label="Start location"></select><i data-i="down"></i></label>
+      <button id="swap" title="Swap endpoints" aria-label="Swap endpoints"><i data-i="swap"></i></button>
+      <label><i data-i="pin"></i><span>To</span><select id="to" aria-label="Destination"></select><i data-i="down"></i></label>
+    </div>
+    <section class="metrics" aria-live="polite">
+      <div><small>Travel time</small><strong id="time"></strong></div>
+      <div><small>Distance</small><strong id="distance"></strong></div>
+    </section>
+    <section class="comparison">
+      <h2>Compare algorithms</h2>
+      <div class="columns"><span>Algorithm</span><span>Time</span><span>Expanded</span></div>
+      <div id="algorithms"></div>
+      <p id="explain"></p>
+    </section>
+    <section class="playback">
+      <div class="row"><h2>Search trace</h2><output id="count"></output></div>
+      <input aria-label="Search event" type="range" min="0" id="trace" step="1">
+      <div class="row actions">
+        <button id="play"></button>
+        <button id="step" title="Step forward" aria-label="Step forward"><i data-i="step"></i></button>
+      </div>
+    </section>
+  </aside>
+  <div id="scene">
+    <svg id="map" role="group" aria-label="Riverside Campus road map"></svg>
+    <div class="toolbar">
+      <div class="campus"><h2>Riverside Campus</h2><small>18 locations · 31 roads</small></div>
+      <div class="tools">
+        <div class="tray" id="modes">
+          <button data-mode="route" aria-pressed="true" title="Choose a destination"><i data-i="route"></i>Route</button>
+          <button data-mode="block" aria-pressed="false" title="Click a road to block or reopen it"><i data-i="block"></i>Block</button>
+          <button data-mode="traffic" aria-pressed="false" title="Click a road to cycle traffic"><i data-i="traffic"></i>Traffic</button>
+        </div>
+        <div class="tray">
+          <button id="undo" title="Undo road edit" aria-label="Undo"><i data-i="undo"></i></button>
+          <button id="redo" title="Redo road edit" aria-label="Redo"><i data-i="redo"></i></button>
+        </div>
+      </div>
+    </div>
+    <div id="tip" hidden></div>
+    <div class="mapFoot">
+      <div class="tray legend">
+        <span><b></b>Route</span><span><b></b>Visited</span><span><b></b>Frontier</span><span><b></b>Traffic</span><span><b></b>Blocked</span>
+      </div>
+      <div class="tray zoom">
+        <button id="plus" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button>
+        <button id="minus" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button>
+        <button id="fit" title="Fit map (F)" aria-label="Fit map"><i data-i="fit"></i></button>
+      </div>
+    </div>
+    <div id="hint" role="status"></div>
+  </div>
+</main>
+<noscript>Enable JavaScript to run the campus routing demo.</noscript>
+</body></html>
