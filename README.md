@@ -1,5 +1,7 @@
 # Campus Emergency Dispatch & Traffic Router
 
+Copyright © 2026 [Sher Khan](https://github.com/sherkhanbussiness-hue). [MIT License](LICENSE) · [Live demo](https://campus-emergency-dispatch-router.vercel.app) · [Citation](CITATION.cff)
+
 Explore a fictional campus with 18 locations, 31 two-way roads and two ambulances. The native C++17 simulator dispatches the fastest available unit, queues waiting incidents and replans routes when road conditions change. The interactive web demo focuses on route planning and the search trace.
 
 ## Building on Windows 11
@@ -85,3 +87,11 @@ python -m http.server 8080 --directory dist
 ```
 
 Open [localhost on port 8080](http://localhost:8080). Vercel runs the web tests and build from the repository root and serves only `dist/`. The demo has no API server or database.
+
+## License and attribution
+
+Sher Khan licenses the original Campus Dispatch software, documentation and project data under the [MIT License](LICENSE). You may use, modify and redistribute the software, including commercially. Keep the copyright and permission notices with copies or substantial portions of the software.
+
+Third-party components retain their own terms. See [third-party notices](THIRD_PARTY_NOTICES.md) for the dependency licenses. When packaging the desktop app, include `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/` and the applicable runtime notices alongside the executables. The web build includes the same project license as `LICENSE.txt`.
+
+For academic use, [CITATION.cff](CITATION.cff) provides a suggested citation. Citation is optional under the MIT License.

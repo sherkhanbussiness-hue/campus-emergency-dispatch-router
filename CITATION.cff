@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Campus Dispatch in academic work, you can cite the software using this metadata."
+type: software
+title: "Campus Emergency Dispatch & Traffic Router"
+authors:
+  - family-names: Khan
+    given-names: Sher
+repository-code: "https://github.com/sherkhanbussiness-hue/campus-emergency-dispatch-router"
+url: "https://campus-emergency-dispatch-router.vercel.app"
+license: MIT

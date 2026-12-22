@@ -56,6 +56,8 @@ option{background:var(--panel);color:var(--ink)}
 #explain{font-size:12px;color:#a3b3c5;min-height:34px;margin:12px 2px 17px}
 .actions{gap:9px}
 .actions button{height:43px;font-size:14px}
+aside footer{display:flex;align-items:center;justify-content:space-between;color:var(--dim);font-size:12px;margin-top:18px}
+aside footer a{font-size:inherit;padding:5px 0;color:#bfcede;text-decoration:underline;text-underline-offset:3px}
 #play{flex:1;color:#152009;background:var(--green)}
 #play:hover{background:#ccff72}
 #step{background:#202d3b;border:1px solid #364353;width:46px}

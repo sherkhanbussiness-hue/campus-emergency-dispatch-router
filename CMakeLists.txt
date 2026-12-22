@@ -40,13 +40,20 @@ target_link_libraries(dispatch_gui PRIVATE sim imgui)
 add_executable(dispatch_cli apps/cli_main.cpp)
 target_link_libraries(dispatch_cli PRIVATE sim)
 
-# Both apps share an output directory. Refresh data even without relinking.
+# Both apps share an output directory. Refresh data and notices even without relinking.
 add_custom_target(dispatch_assets
   COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:dispatch_gui>/data"
   COMMAND ${CMAKE_COMMAND} -E copy_if_different
     "${CMAKE_CURRENT_SOURCE_DIR}/data/campus.json"
     "${CMAKE_CURRENT_SOURCE_DIR}/data/demo_events.json"
     "$<TARGET_FILE_DIR:dispatch_gui>/data"
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
+    "${CMAKE_CURRENT_SOURCE_DIR}/THIRD_PARTY_NOTICES.md"
+    "$<TARGET_FILE_DIR:dispatch_gui>"
+  COMMAND ${CMAKE_COMMAND} -E copy_directory
+    "${CMAKE_CURRENT_SOURCE_DIR}/licenses"
+    "$<TARGET_FILE_DIR:dispatch_gui>/licenses"
   VERBATIM)
 add_dependencies(dispatch_gui dispatch_assets)
 add_dependencies(dispatch_cli dispatch_assets)
